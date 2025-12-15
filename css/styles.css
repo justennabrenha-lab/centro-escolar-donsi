@@ -1,0 +1,16 @@
+.caption-input {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.6rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    resize: none;
+    font-size: 0.9rem;
+    color: #333;
+    transition: border-color 0.2s;
+}
+
+.caption-input:focus {
+    border-color: #1a237e;
+    outline: none;
+}

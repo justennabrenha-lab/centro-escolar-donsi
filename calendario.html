@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calendário Escolar - Centro Escolar DONSI. Datas importantes, feriados e eventos.">
+    <title>Calendário Escolar — Centro Escolar DONSI</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; line-height: 1.6; }
+        header { background-color: #1a237e; padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 1.5rem; max-width: 1200px; margin: 0 auto; padding: 0 1rem; flex-wrap: wrap; }
+        nav a { color: white; text-decoration: none; padding: 0.5rem 0.8rem; border-radius: 4px; transition: background .2s, color .2s; font-weight: 500; }
+        nav a:hover { background: rgba(255,255,255,0.08); color: #ffd700; }
+        nav a.active { color: #ffd700; background: rgba(255,215,0,0.06); }
+
+        main { max-width: 1100px; margin: 6.5rem auto 3rem; padding: 1rem; }
+        .intro { background: #f8f9fa; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); margin-bottom: 2rem; }
+        h1 { color: #1a237e; margin-bottom: 0.5rem; font-size: 2.5rem; }
+        p.lead { color: #555; margin-bottom: 1rem; font-size: 1.1rem; }
+
+        .section { margin: 3rem 0; }
+        .section h2 { color: #1a237e; margin-bottom: 1.5rem; font-size: 1.8rem; }
+
+        .calendar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .month-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .month-header { background: linear-gradient(135deg, #1a237e, #283593); color: white; padding: 1rem; text-align: center; }
+        .month-header h3 { font-size: 1.3rem; }
+        .month-events { padding: 1rem; }
+        .event { padding: 0.8rem; border-left: 4px solid #ffd700; background: #f8f9fa; margin-bottom: 0.8rem; border-radius: 4px; }
+        .event-date { font-weight: 600; color: #1a237e; }
+        .event-title { color: #333; font-size: 0.95rem; }
+
+        .highlight-events { background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin: 2rem 0; }
+        .highlight-events h3 { color: #1a237e; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .highlight-events .event-item { padding: 1rem 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .highlight-events .event-item:last-child { border-bottom: none; }
+        .event-type { display: inline-block; padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .event-type.feriado { background: #ffe0e0; color: #d32f2f; }
+        .event-type.atividade { background: #e3f2fd; color: #0d47a1; }
+        .event-type.avaliacao { background: #f3e5f5; color: #512da8; }
+        .event-type.outro { background: #e8f5e9; color: #1b5e20; }
+
+        .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 2rem 0; }
+        .legend-item { display: flex; align-items: center; gap: 0.8rem; }
+        .legend-color { width: 30px; height: 30px; border-radius: 4px; }
+
+        footer { background-color: #1a237e; color: white; padding: 2rem 1rem; text-align: center; margin-top: 2rem; }
+
+        @media (max-width: 800px) {
+            main { margin-top: 7.5rem; }
+            nav ul { gap: 0.6rem; }
+            h1 { font-size: 2rem; }
+            .calendar-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main" class="skip-link">Ir para conteúdo principal</a>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="cursos.html">Cursos</a></li>
+                <li><a href="sobre.html">Sobre nós</a></li>
+                <li><a href="calendario.html" class="active">Calendário</a></li>
+                <li><a href="inscricao.html">Inscrição</a></li>
+                <li><a href="contactos.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <div class="intro">
+            <h1>Calendário Escolar 2025</h1>
+            <p class="lead">Consulte datas importantes, feriados, períodos letivos e eventos especiais do Centro Escolar DONSI.</p>
+        </div>
+
+        <div class="section">
+            <h2>Eventos Próximos</h2>
+            <div class="highlight-events">
+                <h3>🔔 Datas Importantes</h3>
+                <div class="event-item">
+                    <div>
+                        <strong>Dia dos heróis nacionai</strong>
+                        <p style="color: #888; font-size: 0.9rem; margin-top: 0.3rem;">20 de Janeiro</p>
+                    </div>
+                    <span class="event-type atividade">feriado nacional</span>
+                </div>
+                <div class="event-item">
+                    <div>
+                        <strong>Carnaval</strong>
+                        <p style="color: #888; font-size: 0.9rem; margin-top: 0.3rem;">04 de Março de 2025</p>
+                    </div>
+                    <span class="event-type feriado">Feriado</span>
+                </div>
+                <div class="event-item">
+                    <div>
+                        <strong>Dia da Independência</strong>
+                        <p style="color: #888; font-size: 0.9rem; margin-top: 0.3rem;">24 de Setembro</p>
+                    </div>
+                    <span class="event-type outro">Feriado</span>
+                </div>
+                <div class="event-item">
+                    <div>
+                        <strong>Primeira Avaliação Trimestral</strong>
+                        <p style="color: #888; font-size: 0.9rem; margin-top: 0.3rem;">15 a 30 de janeiro de 2026</p>
+                    </div>
+                    <span class="event-type avaliacao">Avaliação</span>
+                </div>
+                <div class="event-item">
+                    <div>
+                        <strong>Entrega de Boletins</strong>
+                        <p style="color: #888; font-size: 0.9rem; margin-top: 0.3rem;">10 de fevereiro de 2026</p>
+                    </div>
+                    <span class="event-type outro">Importante</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Calendário por Mês</h2>
+            <div class="calendar-grid">
+                <div class="month-card">
+                    <div class="month-header">
+                        <h3>Dezembro 2025</h3>
+                    </div>
+                    <div class="month-events">
+                        <div class="event">
+                            <div class="event-date">04 de dez</div>
+                            <div class="event-title">Dia Mundial da Educação</div>
+                        </div>
+                        <div class="event">
+                            <div class="event-date">10 de dez</div>
+                            <div class="event-title">Últimas aulas do ano</div>
+                        </div>
+                        <div class="event">
+                            <div class="event-date">15 a 20 de dez</div>
+                            <div class="event-title">Provas finais</div>
+                        </div>
+                        <div class="event">
+                            <div class="event-date">22 de dez</div>
+                            <div class="event-title">Encerramento do período</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="month-card">
+                    <div class="month-header">
+                        <h3>Janeiro 2026</h3>
+                    </div>
+                    <div class="month-events">
+                        <div class="event">
+                            <div class="event-date">01 de jan</div>
+                            <div class="event-title">Feriado - Ano Novo</div>
+                        </div>
+                        <div class="event">
+                            <div class="event-date">05 de jan</div>
+                            <div class="event-title">Retorno às aulas</div>
+                        </div>
+                        <div class="event">
+                            <div class="event-date">15 a 30 de jan</div>
+                            <div class="event-title">1ª Avaliação Trimestral</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="month-card">
+                    <div class="month-header">
+                        <h3>Fevereiro 2026</h3>
+                    </div>
+                    <div class="month-events">
+                        <div class="event">
+                            <div class="event-date">10 a 14 de fev</div>
+                            <div class="event-title">Carnaval - Suspensão</div>
+                        </div>
+                        <div class="event">
+                            <div class="event-date">15 de fev</div>
+                            <div class="event-title">Retorno das aulas</div>
+                        </div>
+                        <div class="event">
+                            <div class="event-date">28 de fev</div>
+                            <div class="event-title">Entrega de boletins</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Legenda</h2>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #ffe0e0;"></div>
+                    <span>Feriados</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #e3f2fd;"></div>
+                    <span>Atividades Especiais</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #f3e5f5;"></div>
+                    <span>Avaliações</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #e8f5e9;"></div>
+                    <span>Eventos Importantes</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Observações Importantes</h2>
+            <ul style="margin-left: 1.5rem; color: #555;">
+                <li>Todas as datas estão sujeitas a alterações conforme decisões do Conselho Escolar.</li>
+                <li>Os alunos serão notificados com antecedência de qualquer mudança no calendário.</li>
+                <li>Feriados municipais e estaduais também são observados conforme legislação vigente.</li>
+                <li>Para dúvidas, consulte a secretaria ou acesse o Portal do Aluno.</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Centro Escolar DONSI — Antula Kuyo. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

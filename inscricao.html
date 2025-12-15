@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inscreva-se na Centro Escolar DONSI – Antula Kuyo. Preencha o formulário de inscrição para o ano letivo e cursos técnicos profissionais.">
+    <title>Inscrição — Centro Escolar DONSI-Antula-Kuio</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; line-height: 1.6; }
+        header { background-color: #1a237e; padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 1.5rem; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+        nav a { color: white; text-decoration: none; padding: 0.5rem 0.8rem; border-radius: 4px; transition: background .2s, color .2s; font-weight: 500; }
+        nav a:hover { background: rgba(255,255,255,0.08); color: #ffd700; }
+        nav a.active { color: #ffd700; background: rgba(255,215,0,0.06); }
+
+        main { max-width: 900px; margin: 6.5rem auto 3rem; padding: 1rem; }
+        .intro { background: #f8f9fa; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); margin-bottom: 1.5rem; }
+        h1 { color: #1a237e; margin-bottom: 0.5rem; }
+        p.lead { color: #555; margin-bottom: 0.75rem; }
+
+        form { background: white; padding: 1.25rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .row { display: flex; gap: 1rem; margin-bottom: 0.75rem; }
+        .col { flex: 1; }
+        label { display: block; font-weight: 600; color: #222; margin-bottom: 0.35rem; }
+        input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea { width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 6px; }
+        textarea { min-height: 100px; resize: vertical; }
+        .required { color: #d00; margin-left: 0.25rem; }
+
+        .submit-row { text-align: center; margin-top: 1rem; }
+        .btn { display: inline-block; padding: 0.9rem 1.8rem; background-color: #ffd700; color: #1a237e; text-decoration: none; border-radius: 50px; font-weight: bold; border: none; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+        .btn:hover { transform: translateY(-2px); }
+
+        .info { background: #fff; padding: 1rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); margin-top: 1rem; }
+
+        footer { background-color: #1a237e; color: white; padding: 2rem 1rem; text-align: center; margin-top: 2rem; }
+
+        .success { display: none; background: #e6ffed; border: 1px solid #b7f2c7; color: #166534; padding: 1rem; border-radius: 6px; margin-top: 1rem; }
+
+        /* Painel de diagnóstico para mostrar resposta / erros do envio */
+        #debugPanel { display: none; background: #fff3cd; border: 1px solid #ffe8a1; color: #5f3700; padding: 0.75rem; border-radius: 6px; margin-top: 1rem; font-size: 0.9rem; white-space: pre-wrap; }
+
+        @media (max-width: 700px) { .row { flex-direction: column; } main { margin-top: 8.5rem; } }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#formulario" style="position:absolute;left:-999px;top:auto;">Ir para o formulário</a>
+    <header>
+        <nav role="navigation" aria-label="Menu principal">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="cursos.html">Cursos</a></li>
+                <li><a href="sobre.html">Sobre nós</a></li>
+                <li><a href="calendario.html">Calendário</a></li>
+                <li><a href="inscricao.html" class="active">Inscrição</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+            </ul>
+        </nav>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro" id="formulario">
+            <h1>Inscrição Escolar</h1>
+            <p class="lead">Faz a tua inscrição na Centro Escolar DONSI-Antula-Kuio e garante o teu lugar para o próximo ano letivo. Preenche o formulário abaixo com os teus dados corretamente.</p>
+        </section>
+
+        <form id="inscricaoForm" action="https://formspree.io/f/mdkqvevv" method="POST" novalidate>
+            <input type="hidden" id="_next" name="_next" value="agradecimento.html">
+            <div class="row">
+                <div class="col">
+                    <label for="nome">Nome completo <span class="required">*</span></label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div class="col">
+                    <label for="nasc">Data de nascimento <span class="required">*</span></label>
+                    <input type="date" id="nasc" name="nasc" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label for="ano">Ano de escolaridade ou curso pretendido <span class="required">*</span></label>
+                    <select id="ano" name="ano" required>
+                        <option value="">-- Seleciona --</option>
+                        <option>1º Ano</option>
+                        <option>2º Ano</option>
+                        <option>3º Ano</option>
+                        <option>4º Ano</option>
+                        <option>5º Ano</option>
+                        <option>6º Ano</option>
+                        <option>7º Ano</option>
+                        <option>8º Ano</option>
+                        <option>9º Ano</option>
+                        <option>10º Ano</option>
+                        <option>11º Ano</option>
+                        <option>12º Ano</option>
+                        <option>Curso Técnico — Construção Civil</option>
+                        <option>Curso Técnico — Eletricidade</option>
+                        <option>Curso Técnico — Canalização</option>
+                        <option>Curso Técnico — Refrigeração</option>
+                        <option>Curso Técnico — Culinária</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <label>Género <span class="required">*</span></label>
+                    <div style="display:flex; gap:1rem; align-items:center;">
+                        <label><input type="radio" name="genero" value="Masculino" required> Masculino</label>
+                        <label><input type="radio" name="genero" value="Feminino"> Feminino</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label for="endereco">Endereço completo <span class="required">*</span></label>
+                    <input type="text" id="endereco" name="endereco" required>
+                </div>
+                <div class="col">
+                    <label for="telefone">Telefone / WhatsApp <span class="required">*</span></label>
+                    <input type="tel" id="telefone" name="telefone" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label for="email">Email (opcional)</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="col">
+                    <label for="encarregado">Nome do encarregado de educação <span class="required">*</span></label>
+                    <input type="text" id="encarregado" name="encarregado" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label for="tel_enc">Telefone do encarregado <span class="required">*</span></label>
+                    <input type="tel" id="tel_enc" name="tel_enc" required>
+                </div>
+                <div class="col">
+                    <label for="obs">Observações adicionais (opcional)</label>
+                    <input type="text" id="obs" name="obs">
+                </div>
+            </div>
+
+            <div>
+                <label for="mais">Observações / Necessidades especiais (opcional)</label>
+                <textarea id="mais" name="mais" placeholder="Descreve aqui alergias, necessidades educativas especiais ou outras informações relevantes"></textarea>
+            </div>
+
+            <div class="submit-row">
+                <button type="submit" class="btn">Enviar Inscrição</button>
+            </div>
+
+            <div class="success" id="successMsg">Obrigado! A tua inscrição foi recebida. Entraremos em contacto para confirmar os dados e informar os próximos passos.</div>
+            <div id="debugPanel" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="info">
+            <h3>Informações adicionais</h3>
+            <p>As inscrições estão abertas para o ensino do 1º ao 12º ano e para os cursos técnicos profissionais: Construção Civil, Eletricidade, Canalização, Refrigeração e Culinária.</p>
+            <p>Após o envio do formulário, a escola entrará em contacto para confirmar os dados e informar os próximos passos.</p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2025 Centro Escolar DONSI-Antula-Kuio — Bairro de Kuyo, Guiné-Bissau</p>
+        <p>Email: 	ialasimble78@gmail.com</p>
+    </footer>
+
+    <!-- Envio nativo via Formspree: formulário usa action/method e redireciona para agradecimento.html -->
+    <script>
+        // Define um _next absoluto baseado na origem atual para garantir redirecionamento correto
+        (function(){
+            try{
+                var next = document.getElementById('_next');
+                if(next){
+                    var origin = window.location.origin || (window.location.protocol + '//' + window.location.host);
+                    // calcula base path (pasta atual)
+                    var path = window.location.pathname.replace(/\/[^/]*$/, '/');
+                    next.value = origin + path + 'agradecimento.html';
+                }
+            }catch(e){ /* silencioso */ }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Centro Escolar DONSI – Antula Kuyo: Ensino do 1º ao 12º ano e cursos técnicos profissionais. Inscrições abertas.">
+    <title>Escola DONSI - Início</title>
+    <style>
+        /* Estilos básicos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+    /* Estilos do menu */
+    /* Skip link (acessibilidade) */
+    .skip-link { position: absolute; left: -999px; top: auto; }
+    .skip-link:focus { left: 1rem; top: 1rem; background: #1a237e; color: white; padding: 0.5rem 0.75rem; border-radius: 4px; z-index: 2000; }
+        header {
+            background-color: #1a237e;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Link ativo */
+        nav a.active {
+            color: #ffd700;
+            background-color: rgba(255,215,0,0.06);
+        }
+
+        /* Estilos do hero */
+        .hero {
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+                /* Imagem de fundo com overlay para manter o tom azul
+                    Substituída por arquivo local: assets/img/foto_turma.jpg */
+                background-image: linear-gradient(rgba(26,35,126,0.65), rgba(48,63,159,0.65)),
+                                        url('assets/img/foto_turma.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            line-height: 1.8;
+        }
+
+        /* Estilos dos destaques */
+        .destaques {
+            display: flex;
+            justify-content: space-around;
+            padding: 6rem 2rem;
+            background-color: #f8f9fa;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 2rem;
+        }
+
+        .destaque {
+            text-align: center;
+            max-width: 350px;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .destaque:hover {
+            transform: translateY(-10px);
+        }
+
+        .destaque h3 {
+            margin-bottom: 1rem;
+            color: #1a237e;
+            font-size: 1.5rem;
+        }
+
+        .destaque p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Estilos do botão */
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background-color: #ffd700;
+            color: #1a237e;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Estilos do rodapé */
+        footer {
+            background-color: #1a237e;
+            color: white;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        /* Media Queries para Responsividade */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem;
+            }
+
+            .destaques {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .destaque {
+                margin-bottom: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content" style="position:absolute;left:-999px;top:auto;">Ir para o conteúdo</a>
+    <header>
+        <nav role="navigation" aria-label="Menu principal">
+            <ul>
+                <li><a href="index.html" class="active">Início</a></li>
+                <li><a href="cursos.html">Cursos</a></li>
+                <li><a href="sobre.html">Sobre nós</a></li>
+                <li><a href="calendario.html">Calendário</a></li>
+                <li><a href="inscricao.html">Inscrição</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="main-content">
+        <h1>Escola DONSI</h1>
+        <p>Formando profissionais do futuro com excelência e inovação</p>
+        <a href="cursos.html" class="cta-button">Conheça Nossos Cursos</a>
+    </section>
+
+    <section class="destaques">
+        <div class="destaque">
+            <h3>Excelência Acadêmica</h3>
+            <p>Corpo docente altamente qualificado e metodologias inovadoras de ensino.</p>
+        </div>
+        <div class="destaque">
+            <h3>Infraestrutura Moderna</h3>
+            <p>Ambientes equipados com tecnologia de ponta para melhor aprendizado.</p>
+        </div>
+        <div class="destaque">
+            <h3>Foco no Mercado</h3>
+            <p>Cursos alinhados às demandas atuais do mercado de trabalho.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Centro Escolar DONSI-Antula-Kuio - Educação de Qualidade</p>
+        <p>Localidade: Guiné-Bissau</p>
+        <p>Telefone: (+245) 966002663</p>
+        <p>Email: ialasimble78@gmail.com</p>
+    </footer>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

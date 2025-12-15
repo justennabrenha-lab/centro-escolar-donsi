@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Centro Escolar DONSI – Antula Kuyo: missão, visão, valores, corpo docente e atividades. Saiba mais sobre a nossa escola.">
+    <title>Sobre nós — Centro Escolar DONSI</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content" style="position:absolute;left:-999px;top:auto;">Ir para o conteúdo</a>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="cursos.html">Cursos</a></li>
+                <li><a href="sobre.html" class="active">Sobre nós</a></li>
+                <li><a href="calendario.html">Calendário</a></li>
+                <li><a href="inscricao.html">Inscrição</a></li>
+                <li><a href="contactos.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h1> Sobre o Centro Escolar DONSI – Antula Kuyo</h1>
+            <p class="lead">O Centro Escolar DONSI – Antula Kuyo é uma instituição de ensino situada no Bairro de Kuyo, Bissau, Guiné-Bissau. Desde a sua criação, tem como missão oferecer educação de qualidade, baseada em valores humanos, disciplina e compromisso com o desenvolvimento da comunidade.</p>
+        </section>
+
+        <section class="section">
+            <h2><span class="emoji"></span> Missão</h2>
+            <div class="card">
+                <p>Garantir um ensino de excelência que forme cidadãos responsáveis, preparados para contribuir positivamente para a sociedade.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="emoji"></span> Visão</h2>
+            <div class="card">
+                <p>Ser reconhecido como um centro de ensino de referência na Guiné-Bissau, promovendo a inovação, o saber e o crescimento pessoal dos alunos.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="emoji"></span> Valores</h2>
+            <div class="grid">
+                <div class="value-card">
+                    <p>Respeito e disciplina</p>
+                </div>
+                <div class="value-card">
+                    <p>Responsabilidade e solidariedade</p>
+                </div>
+                <div class="value-card">
+                    <p>Dedicação ao estudo</p>
+                </div>
+                <div class="value-card">
+                    <p>Trabalho em equipa</p>
+                </div>
+                <div class="value-card">
+                    <p>Inclusão e igualdade</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="emoji"></span> Corpo Docente</h2>
+            <div class="card">
+                <p>O Centro Escolar DONSI conta com uma equipa de professores qualificados e comprometidos com o sucesso dos alunos, garantindo um ensino atualizado e de qualidade.</p>
+            </div>
+        </section>
+
+        <section class="info-box">
+            <h2><span class="emoji"></span> Informações gerais</h2>
+            <p><strong>Nome:</strong> Centro Escolar DONSI – Antula Kuyo</p>
+            <p><strong>Localização:</strong> Bairro de Kuyo, Bissau, Guiné-Bissau</p>
+            <p><strong>Email:</strong> ialasimble78@gmail.com</p>
+            </section>
+
+            <!-- Seção de Galeria -->
+            <section class="gallery-section" aria-labelledby="galleryHeading">
+                <div class="gallery-wrap">
+                    <h2 id="galleryHeading">Atividades e Publicações</h2>
+                    <div class="upload-section" aria-label="Upload de imagens">
+                        <label class="upload-button" for="imageUpload" role="button" tabindex="0">
+                            Escolher imagens
+                            <input type="file" id="imageUpload" accept="image/jpeg,image/webp" multiple style="display:none;">
+                        </label>
+                        <button id="previewBtn" class="publish-button" disabled>Pré-visualizar</button>
+                        <div id="errorMessage" class="error-message" role="status" aria-live="polite"></div>
+                        <p class="upload-info">Selecione imagens JPG ou WEBP até 5 MB. Depois escreva as descrições abaixo de cada imagem e clique em "Pré-visualizar".</p>
+                    </div>
+
+                    <div id="imageGallery" class="gallery-grid" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <!-- Modal de pré-visualização -->
+            <div id="previewModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+                <div class="modal-content" role="document">
+                    <div class="modal-image-wrap">
+                        <button class="modal-close" id="closeModal" aria-label="Fechar">×</button>
+                        <img id="modalImage" src="" alt="Imagem em destaque">
+                    </div>
+                    <aside class="modal-side">
+                        <h3 id="modalCaption">Descrição</h3>
+                        <div class="modal-nav">
+                            <button id="prevBtn" aria-label="Anterior">Anterior</button>
+                            <button id="nextBtn" aria-label="Próximo">Próximo</button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>Centro Escolar DONSI – Antula Kuyo</p>
+            <p>Localidade: Guiné-Bissau</p>
+            <p>Telefone: (+245) 966002663</p>
+            <p>Email: ialasimble78@gmail.com</p>
+        </footer>
+
+        <script src="assets/js/galeria.js"></script>
+        <script src="assets/js/preview.js"></script>
+        <script src="assets/js/main.js"></script>
+    </body>
+    </html>

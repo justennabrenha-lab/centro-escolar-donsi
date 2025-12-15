@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Obrigado — Centro Escolar DONSI</title>
+    <style>
+        :root{--primary:#1a237e;--accent:#ffd700;--muted:#f8f9fa;color-scheme:light}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif;line-height:1.6;color:#222;background:var(--muted);min-height:100vh}
+        .site-header{background:var(--primary);color:white;padding:1rem 0;box-shadow:0 2px 6px rgba(0,0,0,0.08);position:sticky;top:0}
+        .site-header nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 1rem}
+        .site-header .brand{font-weight:700}
+        .container{max-width:1100px;margin:3rem auto;padding:1rem}
+        .card{background:white;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.06);overflow:hidden}
+        .card main{padding:2.25rem;text-align:center}
+        .hero-msg{font-size:1.6rem;color:var(--primary);margin-bottom:0.75rem;font-weight:700}
+        p.lead{color:#444;margin-bottom:1rem}
+        .actions{display:flex;gap:0.75rem;justify-content:center;margin-top:1.25rem}
+        .btn{background:var(--accent);color:var(--primary);padding:0.7rem 1.25rem;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+        .btn.secondary{background:transparent;border:2px solid var(--primary);color:var(--primary)}
+        footer.site-footer{background:#1a237e;color:white;padding:1rem;text-align:center;margin-top:2rem}
+        @media (max-width:600px){.hero-msg{font-size:1.25rem}.container{margin:1.5rem}}
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav>
+            <div class="brand">Centro Escolar DONSI</div>
+            <div class="links">
+                <a href="index.html" style="color:white;text-decoration:none;margin-right:1rem">Início</a>
+                <a href="cursos.html" style="color:white;text-decoration:none;margin-right:1rem">Cursos</a>
+                <a href="sobre.html" style="color:white;text-decoration:none;margin-right:1rem">Sobre</a>
+                <a href="contactos.html" style="color:white;text-decoration:none">Contactos</a>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="card">
+            <main>
+                <div class="hero-msg">Obrigado — Inscrição Recebida</div>
+                <p class="lead">A tua inscrição foi recebida com sucesso. A nossa equipa irá verificar os dados e contactar-te em breve para confirmar os próximos passos.</p>
+                <p style="color:#666;margin-bottom:1rem">Se precisares, podes também entrar em contacto através do número ou email no rodapé.</p>
+                <div class="actions">
+                    <a class="btn" href="index.html">Voltar ao Início</a>
+                    <a class="btn secondary" href="inscricao.html">Enviar outra inscrição</a>
+                </div>
+            </main>
+        </div>
+    </div>
+    <footer class="site-footer">Centro Escolar DONSI — Antula-Kuio — Bairro de Kuyo</footer>
+</body>
+</html>
